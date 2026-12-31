@@ -40,6 +40,13 @@ input[type=file]{display:none}.hint{text-align:center;position:relative;z-index:
 .zoom{display:none;cursor:zoom-out}.zoom img{max-width:min(90vw,720px);max-height:85vh;object-fit:contain;border:10px solid #fff8ed;border-radius:8px}
 footer{text-align:center;padding:18px;color:#856f5e;font:12px Arial}
 @media(max-width:600px){.tree{width:48vw;height:44%;right:-7%}.gallery{height:210px;gap:0}.photo{height:145px;width:19vw;flex-basis:19vw}.photo img{border-width:4px;border-bottom-width:18px}.characters{bottom:5%}.panel{margin:18px 12px 40px}}
+
+/* Trải nghiệm đón xuân phong cách đỏ - vàng */
+.experience{position:relative;z-index:7;max-width:900px;margin:24px auto 30px;padding:26px 18px 30px;color:#f9e8c0;text-align:center;border:1px solid #b88743;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#69251d 0%,#2b0b0d 65%,#160608 100%);box-shadow:0 18px 45px #3c101033;overflow:hidden}
+.experience:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#f4c86a88 1px,transparent 1px);background-size:29px 29px;opacity:.35}
+.experience>*{position:relative}.eyebrow{letter-spacing:.2em;color:#e8bd70;font:700 .75rem Arial}.experience h2{font-size:clamp(1.6rem,4vw,2.5rem);color:#f4d58e;margin:10px 0;text-shadow:0 0 18px #e8a84a55}.experience p{color:#e8cdb0;line-height:1.65}.reelbox{display:flex;justify-content:center;gap:7px;margin:22px auto;padding:12px;max-width:440px;border:2px solid #c99b53;border-radius:15px;background:#18090b;box-shadow:inset 0 0 20px #0008,0 0 20px #d99b3b22}.reel{width:clamp(55px,13vw,85px);height:62px;display:grid;place-items:center;border:1px solid #9c6b36;border-radius:8px;background:linear-gradient(#f3d8a0,#8f4a2a 48%,#3a1114);color:#fff0c7;font:bold clamp(.55rem,2vw,.85rem) Arial;text-shadow:0 2px 4px #000;overflow:hidden}.reel.spinning{animation:reelSpin .12s linear infinite}@keyframes reelSpin{0%{filter:blur(0);transform:translateY(-2px)}50%{filter:blur(1.5px);transform:translateY(2px)}100%{filter:blur(0);transform:translateY(-2px)}}.story-card{display:none;max-width:520px;margin:20px auto 0;padding:22px;border:1px solid #a97943;border-radius:15px;background:#2a1012ed;box-shadow:0 10px 30px #0005}.story-card.active{display:block;animation:storyIn .55s ease both}@keyframes storyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.story-card h3{color:#f4d58e;margin:4px}.story-card p{font-size:.95rem}.story-card .story-photo{width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin:10px 0}.experience .goldbtn{background:linear-gradient(120deg,#f4d58e,#c87c32);color:#4b1713;border:1px solid #ffdf9a;font-weight:800}.story-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}.story-status{color:#d9ae70;font:12px Arial;margin-top:12px}
+@media(max-width:600px){.experience{margin:18px 12px;padding:22px 12px}.reel{height:54px}}
+
 </style>
 </head>
 <body>
@@ -71,6 +78,39 @@ footer{text-align:center;padding:18px;color:#856f5e;font:12px Arial}
 </div><div class="result" id="result" aria-live="polite">Chúc bạn một năm mới nhiều niềm vui!</div>
 <p style="font-size:12px;color:#8a7565">Lì xì mô phỏng để giải trí, không phải tiền thật và không có giá trị quy đổi.</p>
 </section>
+
+<section class="experience" id="newYearExperience">
+  <div class="eyebrow">✦ KHOẢNH KHẮC GIAO THỪA ✦</div>
+  <h2>Quay Hũ Đầu Xuân 2027</h2>
+  <p>Một vòng quay vui vẻ để mở đầu năm mới bằng lời chúc dành riêng cho bạn.</p>
+  <div class="reelbox" aria-label="Hiệu ứng quay lời chúc">
+    <div class="reel">AN</div><div class="reel">KHANG</div><div class="reel">THỊNH</div><div class="reel">VƯỢNG</div>
+  </div>
+  <button class="goldbtn" id="spinGreeting">✨ Quay lời chúc đầu năm ✨</button>
+  <p id="spinResult" aria-live="polite">Nhấn nút để bắt đầu hành trình đón xuân.</p>
+  <div class="story-card active" data-step="0">
+    <div class="eyebrow">01 / NHÌN LẠI</div><h3>Nhìn Lại Năm Cũ</h3>
+    <p>Một năm đã qua với những điều đáng nhớ, những bài học mới và cả những khoảnh khắc khiến ta trưởng thành hơn.</p>
+  </div>
+  <div class="story-card" data-step="1">
+    <div class="eyebrow">02 / KHOẢNH KHẮC</div><h3>Khoảnh Khắc Đôi Ta</h3>
+    <p>Giữ lại những tấm hình, những chuyến đi và những kỷ niệm đẹp. Mong rằng năm mới sẽ mang đến thêm nhiều câu chuyện đáng nhớ.</p>
+  </div>
+  <div class="story-card" data-step="2">
+    <div class="eyebrow">03 / TRI ÂN</div><h3>Lời Cảm Ơn Cuối Năm</h3>
+    <p>Cảm ơn những người đã đồng hành, sẻ chia và khiến hành trình vừa qua trở nên ý nghĩa. Chúc mọi người luôn bình an và hạnh phúc.</p>
+  </div>
+  <div class="story-card" data-step="3">
+    <div class="eyebrow">04 / HẸN GẶP</div><h3>Điểm Hẹn Giao Thừa</h3>
+    <p>Chúc năm mới có thêm khởi đầu tốt đẹp, nhiều cơ hội và thật nhiều lý do để mỉm cười.</p>
+  </div>
+  <div class="story-controls">
+    <button class="secondary" id="storyPrev">← Trước</button>
+    <button class="goldbtn" id="storyNext">Tiếp theo →</button>
+  </div>
+  <div class="story-status" id="storyStatus">Chặng 1 / 4</div>
+</section>
+
 </main>
 <footer>Happy New Year • Một mùa xuân bình an và rực rỡ</footer>
 <div class="modal" id="modal"><div class="letter"><div style="font-size:2rem">🌸 🧧 🌸</div><h2>Thư Chúc Tết</h2><p>Chúc mừng năm mới! Mong bạn và gia đình luôn mạnh khỏe, bình an, gặp nhiều may mắn. Chúc những dự định đang ấp ủ sẽ dần thành hiện thực, mỗi ngày đều có thêm một lý do để vui và tự hào.</p><p><b>Vạn sự như ý – Tấn tài tấn lộc!</b></p><button id="closeLetter">Bắt đầu đón xuân</button></div></div>
@@ -91,5 +131,24 @@ document.getElementById('openLetter').onclick=()=>document.getElementById('modal
 document.getElementById('closeLetter').onclick=()=>document.getElementById('modal').style.display='none';
 document.getElementById('envelopes').addEventListener('click',e=>{if(!e.target.closest('.envelope'))return;let amount=amounts[Math.floor(Math.random()*amounts.length)],wish=wishes[Math.floor(Math.random()*wishes.length)];let out=document.getElementById('result');out.innerHTML='✨ '+money(amount)+' ✨<br><span style="font-size:1rem;font-weight:normal">'+wish+'</span>';});
 for(let i=0;i<24;i++){let p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.opacity=.35+Math.random()*.5;document.getElementById('petals').append(p)}
+
+const reelWords=['AN','KHANG','THỊNH','VƯỢNG','BÌNH','AN','MAY','MẮN','HẠNH','PHÚC'];
+const reelEls=[...document.querySelectorAll('.reel')];
+document.getElementById('spinGreeting').addEventListener('click',()=>{
+  const btn=document.getElementById('spinGreeting'),out=document.getElementById('spinResult');
+  if(btn.disabled)return;btn.disabled=true;reelEls.forEach(el=>el.classList.add('spinning'));
+  let ticks=0;const spin=setInterval(()=>{
+    reelEls.forEach(el=>el.textContent=reelWords[Math.floor(Math.random()*reelWords.length)]);
+    ticks++;
+    if(ticks>=18){clearInterval(spin);reelEls.forEach((el,i)=>{el.classList.remove('spinning');el.textContent=['AN','KHANG','THỊNH','VƯỢNG'][i]});
+      out.textContent='🎉 Chúc bạn năm 2027 bình an, nhiều niềm vui và vạn sự thuận lợi!';btn.disabled=false;}
+  },110);
+});
+let storyIndex=0;const storyCards=[...document.querySelectorAll('.story-card')];
+function showStory(){storyCards.forEach((card,i)=>card.classList.toggle('active',i===storyIndex));document.getElementById('storyStatus').textContent='Chặng '+(storyIndex+1)+' / '+storyCards.length;document.getElementById('storyPrev').disabled=storyIndex===0;document.getElementById('storyNext').textContent=storyIndex===storyCards.length-1?'Xem lại từ đầu ↻':'Tiếp theo →';}
+document.getElementById('storyPrev').onclick=()=>{storyIndex=Math.max(0,storyIndex-1);showStory()};
+document.getElementById('storyNext').onclick=()=>{storyIndex=(storyIndex+1)%storyCards.length;showStory()};
+showStory();
+
 </script>
 </body></html>
