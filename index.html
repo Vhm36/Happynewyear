@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e8d8">
+<title>Khai Xuân Đón Lộc | Happy New Year</title>
+<style>
+:root{--ink:#55352f;--red:#a92832;--gold:#d9a84e;--cream:#fff8ed}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#f7eee2;overflow-x:hidden}
+.scene{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(#e9edf0 0%,#f8e7d8 62%,#e9d9c2 100%)}
+.sun{position:absolute;width:150px;height:150px;border-radius:50%;background:#fff0c9;filter:blur(2px);top:8%;right:13%;box-shadow:0 0 70px #ffe3a4}
+.mountain{position:absolute;bottom:0;width:100%;height:52%;opacity:.8}
+h1{position:relative;text-align:center;margin:0;padding:42px 12px 4px;color:#9e2831;font-size:clamp(2.2rem,6vw,4.8rem);text-shadow:0 2px #fff4d9,0 5px 15px #9a6c4b55;letter-spacing:.04em}
+.subtitle{text-align:center;position:relative;font-size:clamp(.95rem,2vw,1.2rem);letter-spacing:.18em;color:#76564b}
+.tree{position:absolute;right:3%;bottom:4%;width:min(33vw,360px);height:58%;z-index:2;pointer-events:none}
+.ground{position:absolute;bottom:-5%;left:-5%;width:110%;height:24%;background:linear-gradient(#c7d0b2,#a6b88e);border-radius:50% 50% 0 0}
+.characters{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);z-index:4;font-size:clamp(2rem,5vw,4rem);display:flex;gap:20px;filter:drop-shadow(0 5px 4px #72594b55)}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}.petal{position:absolute;top:-30px;width:12px;height:18px;background:#f3a5ae;border-radius:90% 10% 90% 10%;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(100px,110vh,0) rotate(560deg)}}
+.toolbar{position:relative;z-index:6;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px auto;padding:0 14px}
+button,.filelabel{border:0;border-radius:999px;padding:12px 19px;background:var(--red);color:white;font:600  .95rem Arial;cursor:pointer;box-shadow:0 5px 14px #75352e30}
+button.secondary,.filelabel{background:#fff8ed;color:#87323a;border:1px solid #d8b77b}button:hover,.filelabel:hover{transform:translateY(-2px)}
+input[type=file]{display:none}.hint{text-align:center;position:relative;z-index:6;font:14px Arial;color:#6f5a50;padding:0 16px}
+.gallery{position:relative;z-index:6;height:290px;max-width:1000px;margin:12px auto 0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,2vw,18px);padding:0 12px}
+.photo{width:clamp(105px,16vw,165px);height:clamp(145px,22vw,220px);position:relative;flex:0 1 165px;opacity:0;transform:translateY(300px) rotate(0);transition:transform 1.15s cubic-bezier(.2,.8,.2,1),opacity .8s;cursor:pointer;filter:drop-shadow(0 9px 9px #513a3444)}
+.photo.show{opacity:1;transform:translateY(0) rotate(var(--rot,0deg));animation:float 4s ease-in-out infinite}
+.photo img{width:100%;height:100%;object-fit:cover;border:7px solid #fffaf0;border-bottom-width:24px;border-radius:5px;background:#eee}
+.photo:after{content:'✦';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);color:#c99a48}
+@keyframes float{50%{translate:0 -8px}}
+.panel{position:relative;z-index:7;max-width:900px;margin:28px auto 60px;padding:20px;background:#fff9f0d9;border:1px solid #dfc28d;border-radius:22px;box-shadow:0 12px 30px #795b3b20}
+.panel h2{text-align:center;color:#a22c36;margin:5px 0 12px}.panel p{text-align:center;margin:6px}
+.envelopes{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0}
+.envelope{font-size:2rem;width:76px;height:88px;border-radius:12px;background:linear-gradient(145deg,#c72f3d,#8e1829);border:2px solid #e6bf6d;box-shadow:0 6px 12px #6c273333;display:grid;place-items:center;cursor:pointer;position:relative}
+.envelope:after{content:'福';position:absolute;color:#ffdf91;font-size:1.1rem;bottom:7px}
+.result{min-height:65px;text-align:center;color:#a22c36;font-size:1.35rem;font-weight:bold}
+.modal,.zoom{position:fixed;inset:0;background:#211b1bd9;backdrop-filter:blur(7px);z-index:20;display:grid;place-items:center;padding:18px}
+.letter{max-width:540px;width:100%;background:linear-gradient(145deg,#fff8e9,#f4e2c7);border:5px double #c69a4d;border-radius:18px;padding:30px;text-align:center;box-shadow:0 20px 70px #0005}
+.letter h2{color:#a22c36;font-size:2rem;margin:5px}.letter p{line-height:1.7}.letter button{margin-top:10px}
+.zoom{display:none;cursor:zoom-out}.zoom img{max-width:min(90vw,720px);max-height:85vh;object-fit:contain;border:10px solid #fff8ed;border-radius:8px}
+footer{text-align:center;padding:18px;color:#856f5e;font:12px Arial}
+@media(max-width:600px){.tree{width:48vw;height:44%;right:-7%}.gallery{height:210px;gap:0}.photo{height:145px;width:19vw;flex-basis:19vw}.photo img{border-width:4px;border-bottom-width:18px}.characters{bottom:5%}.panel{margin:18px 12px 40px}}
+</style>
+</head>
+<body>
+<main class="scene">
+<div class="sun"></div>
+<svg class="mountain" viewBox="0 0 1400 500" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 330L180 120 330 290 520 65 760 320 940 140 1120 300 1270 95 1400 280V500H0Z" fill="#c5c8c0"/>
+<path d="M0 390L230 230 420 370 650 190 850 380 1080 210 1400 390V500H0Z" fill="#aebaa9"/>
+<path d="M0 440Q260 340 500 430T1000 420T1400 400V500H0Z" fill="#9ead8e"/>
+</svg>
+<h1>Chúc Mừng Năm Mới</h1><div class="subtitle">AN KHANG • THỊNH VƯỢNG • VẠN SỰ NHƯ Ý</div>
+<svg class="tree" viewBox="0 0 360 520" aria-hidden="true">
+<path d="M190 520Q145 410 185 310Q110 270 75 180M178 340Q250 260 280 150M180 300Q190 210 160 95M185 390Q270 370 320 300" fill="none" stroke="#76513c" stroke-width="19" stroke-linecap="round"/>
+<g fill="#efa6ae" stroke="#d77c8d" stroke-width="2">
+<circle cx="78" cy="170" r="42"/><circle cx="125" cy="120" r="48"/><circle cx="180" cy="82" r="42"/><circle cx="242" cy="110" r="48"/><circle cx="290" cy="165" r="42"/><circle cx="265" cy="220" r="38"/><circle cx="105" cy="230" r="38"/>
+</g><g fill="#fff0d8"><circle cx="80" cy="160" r="7"/><circle cx="130" cy="110" r="7"/><circle cx="185" cy="75" r="7"/><circle cx="245" cy="100" r="7"/><circle cx="292" cy="155" r="7"/></g>
+</svg>
+<div class="ground"></div><div class="characters"><span>🐑</span><span>🧧</span><span>🐈</span></div><div class="petals" id="petals"></div>
+<div class="gallery" id="gallery" aria-label="Ảnh Tết cá nhân"></div>
+<div class="toolbar">
+<label class="filelabel" for="photos">＋ Chọn 5 ảnh của bạn</label><input id="photos" type="file" accept="image/*" multiple>
+<button id="start">Chạy ảnh</button><button class="secondary" id="stop">Tạm dừng</button><button class="secondary" id="openLetter">Lời chúc đầu năm</button>
+</div><p class="hint">Chọn đúng 5 ảnh. Ảnh sẽ lần lượt bay lên, xếp thành vòng cung và tự động lặp lại. Bấm vào ảnh để phóng to.</p>
+<section class="panel">
+<h2>🧧 Hái Lộc Đầu Xuân</h2>
+<p>Chọn một bao lì xì để nhận con số may mắn và lời chúc đầu năm.</p>
+<div class="envelopes" id="envelopes">
+<button class="envelope" aria-label="Bao lì xì 1">🧧</button><button class="envelope" aria-label="Bao lì xì 2">🧧</button><button class="envelope" aria-label="Bao lì xì 3">🧧</button><button class="envelope" aria-label="Bao lì xì 4">🧧</button><button class="envelope" aria-label="Bao lì xì 5">🧧</button>
+</div><div class="result" id="result" aria-live="polite">Chúc bạn một năm mới nhiều niềm vui!</div>
+<p style="font-size:12px;color:#8a7565">Lì xì mô phỏng để giải trí, không phải tiền thật và không có giá trị quy đổi.</p>
+</section>
+</main>
+<footer>Happy New Year • Một mùa xuân bình an và rực rỡ</footer>
+<div class="modal" id="modal"><div class="letter"><div style="font-size:2rem">🌸 🧧 🌸</div><h2>Thư Chúc Tết</h2><p>Chúc mừng năm mới! Mong bạn và gia đình luôn mạnh khỏe, bình an, gặp nhiều may mắn. Chúc những dự định đang ấp ủ sẽ dần thành hiện thực, mỗi ngày đều có thêm một lý do để vui và tự hào.</p><p><b>Vạn sự như ý – Tấn tài tấn lộc!</b></p><button id="closeLetter">Bắt đầu đón xuân</button></div></div>
+<div class="zoom" id="zoom"><img alt="Ảnh được phóng to"></div>
+<script>
+const wishes=['Năm mới bình an, sức khỏe dồi dào và niềm vui luôn bên cạnh.','Chúc mọi dự định đều thuận lợi, từng bước gặt hái thành công.','Tài lộc đủ đầy, cơ hội tốt đến đúng lúc, may mắn ghé thăm.','Gia đình sum vầy, tiếng cười rộn rã suốt cả năm.','Một năm mới thật nhiều trải nghiệm đẹp và những khởi đầu đáng nhớ.','Chúc bạn luôn vững tin, gặp quý nhân và đạt điều mình mong ước.'];
+const amounts=[1000,2000,3000,5000,7000,10000,15000,20000,25000,30000,50000,60000,70000,80000,100000,150000,200000,250000,300000,350000,500000];
+const money=n=>n.toLocaleString('vi-VN')+'đ';
+const gallery=document.getElementById('gallery'), picker=document.getElementById('photos');let urls=[],timer=null,cycleTimer=null,zoom=document.getElementById('zoom');
+function stop(){clearTimeout(timer);clearTimeout(cycleTimer);timer=cycleTimer=null;gallery.querySelectorAll('.photo').forEach(x=>x.classList.remove('show'))}
+function cleanup(){urls.forEach(URL.revokeObjectURL);urls=[];gallery.innerHTML=''}
+function makeCards(){gallery.innerHTML='';urls.forEach((url,i)=>{let card=document.createElement('div');card.className='photo p'+(i+1);card.style.setProperty('--rot',[-12,-6,0,6,12][i]+'deg');let img=document.createElement('img');img.src=url;img.alt='Ảnh Tết '+(i+1);card.append(img);card.addEventListener('click',()=>{zoom.style.display='grid';zoom.querySelector('img').src=url});gallery.append(card)})}
+function run(){stop();if(urls.length!==5){alert('Bạn hãy chọn đúng 5 ảnh trước nhé.');return}let cards=[...gallery.children];cards.forEach((c,i)=>{timer=setTimeout(()=>c.classList.add('show'),i*650)});cycleTimer=setTimeout(()=>{cards.forEach(c=>c.classList.remove('show'));cycleTimer=setTimeout(run,1200)},6500)}
+picker.addEventListener('change',e=>{stop();cleanup();let files=[...e.target.files].slice(0,5);if(files.length!==5){alert('Vui lòng chọn đủ 5 ảnh.');return}urls=files.map(URL.createObjectURL);makeCards();run()});
+document.getElementById('start').onclick=run;document.getElementById('stop').onclick=stop;
+zoom.onclick=()=>{zoom.style.display='none';zoom.querySelector('img').src=''};
+document.getElementById('openLetter').onclick=()=>document.getElementById('modal').style.display='grid';
+document.getElementById('closeLetter').onclick=()=>document.getElementById('modal').style.display='none';
+document.getElementById('envelopes').addEventListener('click',e=>{if(!e.target.closest('.envelope'))return;let amount=amounts[Math.floor(Math.random()*amounts.length)],wish=wishes[Math.floor(Math.random()*wishes.length)];let out=document.getElementById('result');out.innerHTML='✨ '+money(amount)+' ✨<br><span style="font-size:1rem;font-weight:normal">'+wish+'</span>';});
+for(let i=0;i<24;i++){let p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.opacity=.35+Math.random()*.5;document.getElementById('petals').append(p)}
+</script>
+</body></html>
