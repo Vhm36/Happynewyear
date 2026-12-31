@@ -47,7 +47,14 @@ footer{text-align:center;padding:18px;color:#856f5e;font:12px Arial}
 .experience>*{position:relative}.eyebrow{letter-spacing:.2em;color:#e8bd70;font:700 .75rem Arial}.experience h2{font-size:clamp(1.6rem,4vw,2.5rem);color:#f4d58e;margin:10px 0;text-shadow:0 0 18px #e8a84a55}.experience p{color:#e8cdb0;line-height:1.65}.reelbox{display:flex;justify-content:center;gap:7px;margin:22px auto;padding:12px;max-width:440px;border:2px solid #c99b53;border-radius:15px;background:#18090b;box-shadow:inset 0 0 20px #0008,0 0 20px #d99b3b22}.reel{width:clamp(55px,13vw,85px);height:62px;display:grid;place-items:center;border:1px solid #9c6b36;border-radius:8px;background:linear-gradient(#f3d8a0,#8f4a2a 48%,#3a1114);color:#fff0c7;font:bold clamp(.55rem,2vw,.85rem) Arial;text-shadow:0 2px 4px #000;overflow:hidden}.reel.spinning{animation:reelSpin .12s linear infinite}@keyframes reelSpin{0%{filter:blur(0);transform:translateY(-2px)}50%{filter:blur(1.5px);transform:translateY(2px)}100%{filter:blur(0);transform:translateY(-2px)}}.story-card{display:none;max-width:520px;margin:20px auto 0;padding:22px;border:1px solid #a97943;border-radius:15px;background:#2a1012ed;box-shadow:0 10px 30px #0005}.story-card.active{display:block;animation:storyIn .55s ease both}@keyframes storyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.story-card h3{color:#f4d58e;margin:4px}.story-card p{font-size:.95rem}.story-card .story-photo{width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin:10px 0}.experience .goldbtn{background:linear-gradient(120deg,#f4d58e,#c87c32);color:#4b1713;border:1px solid #ffdf9a;font-weight:800}.story-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}.story-status{color:#d9ae70;font:12px Arial;margin-top:12px}
 @media(max-width:600px){.experience{margin:18px 12px;padding:22px 12px}.reel{height:54px}}
 
-.page-nav{position:relative;z-index:30;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px 12px 36px}.page-nav a{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;background:#a92832;color:#fff;font:600 .95rem Arial;box-shadow:0 5px 14px #75352e30}.page-nav a.back{background:#fff8ed;color:#87323a;border:1px solid #d8b77b}.panel,.experience{display:none!important}#modal{display:none!important}h1{padding-top:26px}</style>
+.page-nav{position:relative;z-index:30;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px 12px 36px}.page-nav a{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;background:#a92832;color:#fff;font:600 .95rem Arial;box-shadow:0 5px 14px #75352e30}.page-nav a.back{background:#fff8ed;color:#87323a;border:1px solid #d8b77b}.panel,.experience{display:none!important}#modal{display:none!important}h1{padding-top:26px}
+.album-ui{position:relative;z-index:8;text-align:center;height:calc(100svh - 230px);min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px}.album-top h2{color:#a22c36;font-size:clamp(1.4rem,3vw,2.2rem);margin:4px}.album-top p{margin:5px;color:#76564b}.sphere-stage{width:min(72vw,560px);height:min(55vh,470px);display:grid;place-items:center;perspective:1100px;overflow:visible}.photo-sphere{position:relative;width:0;height:0;transform-style:preserve-3d;animation:sphereTurn 28s linear infinite}.photo-sphere.paused{animation-play-state:paused}@keyframes sphereTurn{from{transform:rotateY(0deg) rotateX(-8deg)}to{transform:rotateY(360deg) rotateX(-8deg)}}.sphere-photo{position:absolute;left:-64px;top:-82px;width:128px;height:164px;border:5px solid #fff8e9;border-bottom-width:13px;border-radius:8px;object-fit:cover;box-shadow:0 9px 25px #31180b66;backface-visibility:visible;cursor:pointer;transition:filter .25s,scale .25s}.sphere-photo:hover{filter:brightness(1.15);scale:1.12}.album-help{font:13px Arial;color:#76564b;margin-top:4px}.picker-modal{display:none;position:fixed;inset:0;z-index:60;background:#16090bd9;backdrop-filter:blur(8px);place-items:center;padding:16px}.picker-modal.open{display:grid}.picker-card{position:relative;width:min(480px,94vw);padding:28px 20px;text-align:center;border:2px solid #c99b53;border-radius:20px;background:linear-gradient(145deg,#fff8e9,#f0ddc2);box-shadow:0 20px 70px #0008}.picker-card h2{color:#a22c36;margin:4px}.picker-card p{color:#76564b}.picker-close{position:absolute;right:12px;top:10px;padding:5px 12px;background:#8d2932}.picker-card input{display:none}.picker-card .filelabel{display:inline-block;margin:12px}.picker-actions{margin-top:14px}.picker-card #pickedCount{color:#805d4b;font:13px Arial}.zoom{z-index:70}
+@media(max-width:600px){.album-ui{height:calc(100svh - 210px);min-height:330px}.sphere-stage{width:90vw;height:48vh}.sphere-photo{width:100px;height:132px;left:-50px;top:-66px}}
+
+html,body{height:100%;overflow:hidden!important}body{min-height:100svh}.scene{height:100svh;min-height:0!important;overflow:hidden}footer{display:none!important}.page-nav{position:fixed!important;left:0;right:0;bottom:10px;padding:8px 12px!important;z-index:50;pointer-events:none}.page-nav a{pointer-events:auto}#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:18;pointer-events:none}
+
+html,body{height:100%;overflow:hidden!important}body{min-height:100svh}.scene{height:100svh;min-height:0!important;overflow:hidden}footer{display:none!important}.page-nav{position:fixed!important;left:0;right:0;bottom:10px;padding:8px 12px!important;z-index:50;pointer-events:none}.page-nav a{pointer-events:auto}#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:18;pointer-events:none}
+</style>
 </head>
 <body>
 <main class="scene">
@@ -65,11 +72,13 @@ footer{text-align:center;padding:18px;color:#856f5e;font:12px Arial}
 </g><g fill="#fff0d8"><circle cx="80" cy="160" r="7"/><circle cx="130" cy="110" r="7"/><circle cx="185" cy="75" r="7"/><circle cx="245" cy="100" r="7"/><circle cx="292" cy="155" r="7"/></g>
 </svg>
 <div class="ground"></div><div class="characters"><span>🐑</span><span>🧧</span><span>🐈</span></div><div class="petals" id="petals"></div>
-<div class="gallery" id="gallery" aria-label="Ảnh Tết cá nhân"></div>
-<div class="toolbar">
-<label class="filelabel" for="photos">＋ Chọn 5 ảnh của bạn</label><input id="photos" type="file" accept="image/*" multiple>
-<button id="start">Chạy ảnh</button><button class="secondary" id="stop">Tạm dừng</button><button class="secondary" id="openLetter">Lời chúc đầu năm</button>
-</div><p class="hint">Chọn đúng 5 ảnh. Ảnh sẽ lần lượt bay lên, xếp thành vòng cung và tự động lặp lại. Bấm vào ảnh để phóng to.</p>
+<section class="album-ui">
+ <div class="album-top"><h2>Album kỷ niệm ngày Tết</h2><p>Chọn từ 5 ảnh trở lên. Ảnh sẽ xếp thành quả cầu 3D và tự xoay nhẹ.</p><button id="openPhotoPicker">＋ Chọn ảnh</button></div>
+ <div class="sphere-stage"><div id="photoSphere" class="photo-sphere"></div></div>
+ <div class="album-help" id="albumHelp">Chưa có ảnh. Nhấn “Chọn ảnh” để bắt đầu.</div>
+</section>
+<div class="picker-modal" id="pickerModal"><div class="picker-card"><button class="picker-close" id="closePicker">×</button><h2>Chọn ảnh kỷ niệm</h2><p>Chọn ít nhất 5 ảnh. Bạn có thể chọn nhiều ảnh cùng lúc.</p><label class="filelabel" for="photos">Chọn ảnh từ thiết bị</label><input id="photos" type="file" accept="image/*" multiple><div id="pickedCount">Chưa chọn ảnh</div><div class="picker-actions"><button id="applyPhotos">Hiện ảnh lên quả cầu</button></div></div></div>
+<div class="zoom" id="zoom"><img alt="Ảnh được phóng to"></div>
 <section class="panel">
 <h2>🧧 Hái Lộc Đầu Xuân</h2>
 <p>Chọn một bao lì xì để nhận con số may mắn và lời chúc đầu năm.</p>
@@ -111,7 +120,7 @@ footer{text-align:center;padding:18px;color:#856f5e;font:12px Arial}
   <div class="story-status" id="storyStatus">Chặng 1 / 4</div>
 </section>
 
-</main>
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas></main>
 <footer>Happy New Year • Một mùa xuân bình an và rực rỡ</footer>
 <div class="modal" id="modal"><div class="letter"><div style="font-size:2rem">🌸 🧧 🌸</div><h2>Thư Chúc Tết</h2><p>Chúc mừng năm mới! Mong bạn và gia đình luôn mạnh khỏe, bình an, gặp nhiều may mắn. Chúc những dự định đang ấp ủ sẽ dần thành hiện thực, mỗi ngày đều có thêm một lý do để vui và tự hào.</p><p><b>Vạn sự như ý – Tấn tài tấn lộc!</b></p><button id="closeLetter">Bắt đầu đón xuân</button></div></div>
 <div class="zoom" id="zoom"><img alt="Ảnh được phóng to"></div>
@@ -119,13 +128,18 @@ footer{text-align:center;padding:18px;color:#856f5e;font:12px Arial}
 const wishes=['Năm mới bình an, sức khỏe dồi dào và niềm vui luôn bên cạnh.','Chúc mọi dự định đều thuận lợi, từng bước gặt hái thành công.','Tài lộc đủ đầy, cơ hội tốt đến đúng lúc, may mắn ghé thăm.','Gia đình sum vầy, tiếng cười rộn rã suốt cả năm.','Một năm mới thật nhiều trải nghiệm đẹp và những khởi đầu đáng nhớ.','Chúc bạn luôn vững tin, gặp quý nhân và đạt điều mình mong ước.'];
 const amounts=[1000,2000,3000,5000,7000,10000,15000,20000,25000,30000,50000,60000,70000,80000,100000,150000,200000,250000,300000,350000,500000];
 const money=n=>n.toLocaleString('vi-VN')+'đ';
-const gallery=document.getElementById('gallery'), picker=document.getElementById('photos');let urls=[],timer=null,cycleTimer=null,zoom=document.getElementById('zoom');
-function stop(){clearTimeout(timer);clearTimeout(cycleTimer);timer=cycleTimer=null;gallery.querySelectorAll('.photo').forEach(x=>x.classList.remove('show'))}
-function cleanup(){urls.forEach(URL.revokeObjectURL);urls=[];gallery.innerHTML=''}
-function makeCards(){gallery.innerHTML='';urls.forEach((url,i)=>{let card=document.createElement('div');card.className='photo p'+(i+1);card.style.setProperty('--rot',[-12,-6,0,6,12][i]+'deg');let img=document.createElement('img');img.src=url;img.alt='Ảnh Tết '+(i+1);card.append(img);card.addEventListener('click',()=>{zoom.style.display='grid';zoom.querySelector('img').src=url});gallery.append(card)})}
-function run(){stop();if(urls.length!==5){alert('Bạn hãy chọn đúng 5 ảnh trước nhé.');return}let cards=[...gallery.children];cards.forEach((c,i)=>{timer=setTimeout(()=>c.classList.add('show'),i*650)});cycleTimer=setTimeout(()=>{cards.forEach(c=>c.classList.remove('show'));cycleTimer=setTimeout(run,1200)},6500)}
-picker.addEventListener('change',e=>{stop();cleanup();let files=[...e.target.files].slice(0,5);if(files.length!==5){alert('Vui lòng chọn đủ 5 ảnh.');return}urls=files.map(URL.createObjectURL);makeCards();run()});
-document.getElementById('start').onclick=run;document.getElementById('stop').onclick=stop;
+
+const picker=document.getElementById('photos'),sphere=document.getElementById('photoSphere'),pickerModal=document.getElementById('pickerModal'),zoom=document.getElementById('zoom');let selectedFiles=[],objectUrls=[];
+const countLabel=document.getElementById('pickedCount');
+document.getElementById('openPhotoPicker').onclick=()=>pickerModal.classList.add('open');
+document.getElementById('closePicker').onclick=()=>pickerModal.classList.remove('open');
+pickerModal.addEventListener('click',e=>{if(e.target===pickerModal)pickerModal.classList.remove('open')});
+picker.addEventListener('change',e=>{selectedFiles=[...e.target.files].filter(f=>f.type.startsWith('image/'));countLabel.textContent=selectedFiles.length+' ảnh đã chọn';});
+document.getElementById('applyPhotos').onclick=()=>{if(selectedFiles.length<5){countLabel.textContent='Bạn cần chọn ít nhất 5 ảnh nhé.';return;}
+objectUrls.forEach(URL.revokeObjectURL);objectUrls=selectedFiles.map(URL.createObjectURL);sphere.innerHTML='';const n=objectUrls.length;const radius=Math.max(190,Math.min(270,130+n*3));
+objectUrls.forEach((url,i)=>{const img=document.createElement('img');img.className='sphere-photo';img.src=url;img.alt='Ảnh kỷ niệm '+(i+1);const phi=Math.acos(-1+2*(i+.5)/n),theta=Math.PI*(1+Math.sqrt(5))*i;const x=radius*Math.sin(phi)*Math.cos(theta),y=radius*Math.cos(phi),z=radius*Math.sin(phi)*Math.sin(theta);img.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+(-theta*180/Math.PI)+'deg)';img.onclick=()=>{zoom.style.display='grid';zoom.querySelector('img').src=url};sphere.append(img);});
+document.getElementById('albumHelp').textContent=n+' ảnh đang hiển thị trên quả cầu 3D. Di chuột vào quả cầu để tạm dừng xoay.';pickerModal.classList.remove('open');};
+sphere.addEventListener('mouseenter',()=>sphere.classList.add('paused'));sphere.addEventListener('mouseleave',()=>sphere.classList.remove('paused'));
 zoom.onclick=()=>{zoom.style.display='none';zoom.querySelector('img').src=''};
 document.getElementById('openLetter').onclick=()=>document.getElementById('modal').style.display='grid';
 document.getElementById('closeLetter').onclick=()=>document.getElementById('modal').style.display='none';
@@ -150,5 +164,12 @@ document.getElementById('storyPrev').onclick=()=>{storyIndex=Math.max(0,storyInd
 document.getElementById('storyNext').onclick=()=>{storyIndex=(storyIndex+1)%storyCards.length;showStory()};
 showStory();
 
+
+(()=>{const canvas=document.getElementById('fireworksCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');let w,h,particles=[],rockets=[],last=0;
+function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();
+function burst(x,y){const hue=35+Math.random()*25;for(let i=0;i<58;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25,max:80,hue,sz:1+Math.random()*2})}}
+function launch(){const x=w*(.15+Math.random()*.7),y=h*(.15+Math.random()*.38);rockets.push({x,y:y+100,ty:y,life:24})}
+function frame(t){if(t-last>720){launch();last=t}ctx.clearRect(0,0,w,h);rockets=rockets.filter(r=>r.life>0);rockets.forEach(r=>{r.y+=(r.ty-r.y)/r.life;r.life--;ctx.fillStyle='#ffe6a3';ctx.fillRect(r.x,r.y,2,8);if(r.life===0)burst(r.x,r.ty)});
+particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.hue+' 95% 68%)';ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(frame)}requestAnimationFrame(frame)})();
 </script>
 <nav class="page-nav"><a class="back" href="index.html">← Trang chào Tết</a><a href="loi-chuc.html">Tiếp theo → Lời chúc</a></nav></body></html>
