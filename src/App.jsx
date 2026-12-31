@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, Camera, ChevronDown, ChevronUp, Clock3, ImagePlus, Music2, Pause, Play, Plus, Settings2, Sparkles, Trash2, Volume2, VolumeX, X } from 'lucide-react';
 
 const DEFAULT_MILESTONES = [
@@ -83,7 +83,7 @@ function App() {
   const [milestones, setMilestones] = useState(() => readStore('hny-milestones', DEFAULT_MILESTONES));
   const [activeId, setActiveId] = useState(() => readStore('hny-active', DEFAULT_MILESTONES[0].id));
   const [wishes, setWishes] = useState(() => readStore('hny-wishes', [DEFAULT_WISH]));
-  const [photos, setPhotos] = useState(() => readStore('hny-photos', []));
+  const [photos, setPhotos] = useState([]);
   const [musicUrl, setMusicUrl] = useState('');
   const [musicName, setMusicName] = useState('');
   const [playing, setPlaying] = useState(false);
@@ -101,7 +101,6 @@ function App() {
   useEffect(() => { localStorage.setItem('hny-milestones', JSON.stringify(milestones)); }, [milestones]);
   useEffect(() => { localStorage.setItem('hny-active', JSON.stringify(activeId)); }, [activeId]);
   useEffect(() => { localStorage.setItem('hny-wishes', JSON.stringify(wishes)); }, [wishes]);
-  useEffect(() => { localStorage.setItem('hny-photos', JSON.stringify(photos)); }, [photos]);
 
   const addPhotos = (files) => {
     const selected = [...files].filter(f => f.type.startsWith('image/'));
@@ -185,7 +184,7 @@ function App() {
         <form className="settings-form" onSubmit={addMilestone}><input placeholder="Tên cột mốc" value={newMilestone.title} onChange={e => setNewMilestone(v => ({...v,title:e.target.value}))} required/><input type="datetime-local" value={newMilestone.date} onChange={e => setNewMilestone(v => ({...v,date:e.target.value}))} required/><textarea placeholder="Lời chúc khi đến mốc (không bắt buộc)" value={newMilestone.wish} onChange={e => setNewMilestone(v => ({...v,wish:e.target.value}))}/><button className="primary-button" type="submit"><Plus size={15}/> Thêm cột mốc</button></form>
       </section>
       <section className="settings-group"><h3><Sparkles size={16}/> Thêm lời chúc</h3><form className="settings-form" onSubmit={addWish}><textarea placeholder="Viết lời chúc của bạn..." value={newWish} onChange={e => setNewWish(e.target.value)} required/><button className="primary-button" type="submit"><Plus size={15}/> Lưu lời chúc</button></form></section>
-      <p className="settings-note">Nội dung được lưu trên trình duyệt hiện tại. Ảnh và nhạc đã chọn không tự đồng bộ sang thiết bị khác.</p>
+      <p className="settings-note">Mốc thời gian và lời chúc được lưu trên trình duyệt. Ảnh và nhạc đã chọn chỉ tồn tại trong phiên mở trang hiện tại.</p>
     </aside></div>}
     {zoomPhoto && <div className="lightbox" onClick={() => setZoomPhoto(null)}><button className="icon-button lightbox-close" onClick={() => setZoomPhoto(null)}><X/></button><img src={zoomPhoto.url} alt={zoomPhoto.name}/></div>}
   </main>;
